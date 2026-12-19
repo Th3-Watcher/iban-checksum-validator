@@ -7,7 +7,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 // replacing A-Z with 10-35, gives a number ≡ 1 (mod 97).
 // Fast: whole-file read, cheap regex screen, rolling mod-97 (no BigInt).
 const id = process.argv[2] ?? "0";
-const lines = readFileSync(`/input/${id}.in`, "latin1").split("\n");
+const raw = readFileSync(`/input/${id}.in`, "latin1");
+const lines = raw.toString("latin1").split("\n");
 const out: string[] = [];
 const re = /^[A-Z]{2}\d{2}[A-Z0-9]+$/;
 const ccOk = /^[A-Z]{2}/;
