@@ -6,12 +6,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 // 4 chars to the end with A-Z -> 10-35 gives a number ≡ 1 (mod 97).
 // Speed: whole-file latin1 read, regex screen, rolling mod-97 (no BigInt).
 const id = process.argv[2] ?? "0";
-const lines = readFileSync(`/input/${id}.in`, "latin1").split("\n");
+const lines = readFileSync(`/input/${id}.in`, "latin1").replace(/ /g, "").toUpperCase().split("\n");
 const out: string[] = [];
 const re = /^[A-Z]{2}\d{2}[A-Z0-9]+$/;
 const ccOk = /^[A-Z]{2}/;
 for (const raw of lines) {
-  const line = raw.replace(/ /g, "").toUpperCase();
+  const line = raw;
   if (line === "") continue;
   let valid = false;
   if (line.length >= 15 && line.length <= 34 && re.test(line)) {
